@@ -5,16 +5,24 @@ income = 0
 currency_symbol = input("Enter the currency symbol (cannot change after): ")
 
 def menu():
-    print()
-    print("MENU!")
-    print("1. Change income")
-    print("2. Add an expense")
-    print("3. See budget")
-    print("4. Edit an expense")
-    print("5. Remove and expense")
-    print("6. Exit")
-    u = int(input("What option would you like to proceed with? (1-6) "))
-    return u
+    while True:
+        print()
+        print("MENU!")
+        print("1. Change income")
+        print("2. Add an expense")
+        print("3. See budget")
+        print("4. Edit an expense")
+        print("5. Remove and expense")
+        print("6. Exit")
+        try:
+            u = int(input("What option would you like to proceed with? (1-6)"))
+
+            if u in [1, 2, 3, 4, 5, 6]:
+                return u
+            else:
+                print("Invalid choice, oh noo! Enter only within 1-6 numbers!")
+        except ValueError:
+            print("Please enter only whole numbers from 1-6!")
 
 u = menu()
 
@@ -31,7 +39,7 @@ while u != 6:
         elif u1 == 2: 
             side_i = float(input("Enter your side income: "))
         else:
-            break
+            print("Invalid choice!")
         
         income = main_i + side_i
         print(f"Your total income is {income:.2f}{currency_symbol}")
