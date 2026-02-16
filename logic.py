@@ -10,13 +10,15 @@ def menu():
     print("1. Change income")
     print("2. Add an expense")
     print("3. See budget")
-    print("4. Quit")
-    u = int(input("What option would you like to proceed with? (1-4) "))
+    print("4. Edit an expense")
+    print("5. Remove and expense")
+    print("6. Exit")
+    u = int(input("What option would you like to proceed with? (1-6) "))
     return u
 
 u = menu()
 
-while u != 4:
+while u != 6:
     if u == 1:
         u1 = int(input("Enter 1 for main income or 2 for side incomes? "))
         main_i = 0
@@ -58,6 +60,42 @@ while u != 4:
         else:
             print("No expenses added yet!")
     
+    elif u == 4:
+        if expenses:
+            print("\nCurrent Expenses")
+            for i, exp in enumerate(expenses, 1):
+                print(f" {i}. {exp[0]:10}: {exp[1]:6.2f}{currency_symbol}")
+            try:
+                choice = int(input("Enter expense number to edit: "))
+                if 1 <= choice and choice <= len(expenses):
+                    new_name = input("New name: ")
+                    new_amount = float(input("New amount: "))
+                    expenses[choice-1] = [new_name, new_amount]
+                    print(f"Updated expense {choice}")
+                else:
+                    print("Invalid number, oh noo!")
+            except:
+                print("Invalid number, oh noo!")
+        else:
+            print("No expenses to edit!")
+
+    elif u == 5:
+        if expenses:
+            print("\nCurrent expenses:")
+            for i, exp in enumerate(expenses, 1):
+                print(f"  {i}. {exp[0]:10}: {exp[1]:6.2f}{currency_symbol}")
+            try:
+                choice = int(input("Enter expense number to remove: "))
+                if 1 <= choice <= len(expenses):
+                    removed = expenses.pop(choice-1)
+                    print(f"Removed {removed[0]}: {removed[1]}{currency_symbol}")
+                else:
+                    print("Invalid number, oh noo!")
+            except:
+                print("Invalid input, oh noo!")
+        else:
+            print("No expenses to remove!")
     u = menu()
     
 print("All set! Good luck!")
+
