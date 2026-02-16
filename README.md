@@ -10,9 +10,14 @@ Simple expense tracker (terminal-based) Python program using only the bare bones
 4. Editing an expense
 5. Removing an expense
 
-All of these features are in context ofthe list containing all the budget splits of the user.
+All of these features are in context of the list containing all the budget splits of the user.
 
 ## How to Run?
+
+Here's the link to view the project (Google Colab): 
+
+https://colab.research.google.com/drive/1UQHeQhIZJKFqwR4jzU2VxtAUvsJ1bfne?usp=sharing
+
 
 Made with love,
 
