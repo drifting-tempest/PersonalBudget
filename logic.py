@@ -12,7 +12,7 @@ def menu():
         print("2. Add an expense")
         print("3. See budget")
         print("4. Edit an expense")
-        print("5. Remove and expense")
+        print("5. Remove an expense")
         print("6. Exit")
         try:
             u = int(input("What option would you like to proceed with? (1-6)"))
